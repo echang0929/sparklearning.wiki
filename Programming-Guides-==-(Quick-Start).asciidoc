@@ -1,5 +1,5 @@
-# Quick Start
-## Interactive Analysis with the Spark Shell
+= Quick Start
+== Interactive Analysis with the Spark Shell
 
 ```scala
 // Basics
@@ -49,7 +49,7 @@ res8: Long = 20
 ```
 
 
-## Self-Contained Applications
+== Self-Contained Applications
 Create project in Intellij IDEA, 
 Name: SparkStartProject
 SBT: 1.0.3
