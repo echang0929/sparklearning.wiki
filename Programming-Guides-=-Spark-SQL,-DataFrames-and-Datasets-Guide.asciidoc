@@ -1,5 +1,6 @@
+= Spark SQL, DataFrames and Datasets Guide
 :toc:
-:toc-placement!:
+:toc-placement: preamble
 
 == 1. Overview
 
