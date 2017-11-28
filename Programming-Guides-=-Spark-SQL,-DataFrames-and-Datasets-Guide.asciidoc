@@ -97,6 +97,14 @@ Spark SQL supports *two* different methods for converting existing RDDs into Dat
 
 == 3. Data Sources
 
+Spark SQL supports operating on a variety of data sources through the *DataFrame interface*. A DataFrame 
+
+* can be operated on using *relational transformations* and 
+* can also be used to create a *temporary view*. 
+ ** Registering a DataFrame as a temporary view allows you to run *SQL queries* over its data. 
+
+This section describes the general methods for *loading and saving* data using the Spark Data Sources and then goes into specific options that are available for the built-in data sources.
+
 === 3.1 Generic Load/Save Functions
 
 === 3.2 Parquet Files
@@ -109,10 +117,22 @@ Spark SQL supports *two* different methods for converting existing RDDs into Dat
 
 === 3.6 Troubleshooting
 
-== Performance Tuning
+== 4. Performance Tuning
 
-== Distributed SQL Engine
+=== 4.1  Data In Memory
 
-== Migration Guide
+=== 4.2 Other Configuration Options
 
-== Reference
+== 5. Distributed SQL Engine
+
+=== 5.1 Running the Thrift JDBC/ODBC serve4r
+
+=== 5.2 Running the Spark SQL CLI
+
+== 6. Migration Guide
+
+== 7. Reference
+
+=== 7.1 Data Types
+
+=== 7.2 NaN Semantics
