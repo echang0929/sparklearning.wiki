@@ -14,6 +14,58 @@ As of Spark 2.0, the *RDD-based APIs* in the *spark.mllib* package have entered 
 
 === Correlation
 
-Calculating the correlation between *two series of data* is a common operation in Statistics. In spark.ml we provide the flexibility to calculate *pairwise correlations* among *many series*. The supported correlation methods are currently *_Pearson’s_* and *_Spearman’s_* correlation.
+* Calculating the correlation between *two series of data* is a common operation in Statistics. 
+* In spark.ml we provide the flexibility to calculate *pairwise correlations* among *many series*. 
+* The supported correlation methods are currently *_Pearson’s_* and *_Spearman’s_* correlation.
+
+Correlation computes the *correlation matrix* for the input *Dataset of Vectors* using the specified method. The output will be a *DataFrame* that contains the *correlation matrix* of the column of vectors.
+
+[source, scala]
+----
+import org.apache.spark.ml.linalg.{Matrix, Vectors}
+import org.apache.spark.ml.stat.Correlation
+import org.apache.spark.sql.Row
+
+val data = Seq(
+  Vectors.sparse(4, Seq((0, 1.0), (3, -2.0))),
+  Vectors.dense(4.0, 5.0, 0.0, 3.0),
+  Vectors.dense(6.0, 7.0, 0.0, 8.0),
+  Vectors.sparse(4, Seq((0, 9.0), (3, 1.0)))
+)
+
+val df = data.map(Tuple1.apply).toDF("features")
+val Row(coeff1: Matrix) = Correlation.corr(df, "features").head
+println("Pearson correlation matrix:\n" + coeff1.toString)
+
+val Row(coeff2: Matrix) = Correlation.corr(df, "features", "spearman").head
+println("Spearman correlation matrix:\n" + coeff2.toString)
+----
 
 
+=== Hypothesis testing
+
+* Hypothesis testing is a powerful tool in statistics to determine whether a result is *statistically significant*, whether this result occurred by chance or not. 
+* spark.ml currently supports *_Pearson’s Chi-squared ( χ2) tests_* for independence.
+
+ChiSquareTest conducts Pearson’s independence test for *every feature against the label*. For each feature, the (feature, label) pairs are converted into a *contingency matrix* for which the Chi-squared statistic is computed. All label and feature values must be *categorical*.
+
+[source, scala]
+----
+import org.apache.spark.ml.linalg.{Vector, Vectors}
+import org.apache.spark.ml.stat.ChiSquareTest
+
+val data = Seq(
+  (0.0, Vectors.dense(0.5, 10.0)),
+  (0.0, Vectors.dense(1.5, 20.0)),
+  (1.0, Vectors.dense(1.5, 30.0)),
+  (0.0, Vectors.dense(3.5, 30.0)),
+  (0.0, Vectors.dense(3.5, 40.0)),
+  (1.0, Vectors.dense(3.5, 40.0))
+)
+
+val df = data.toDF("label", "features")
+val chi = ChiSquareTest.test(df, "features", "label").head
+println("pValues = " + chi.getAs[Vector](0))
+println("degreesOfFreedom = " + chi.getSeq[Int](1).mkString("[", ",", "]"))
+println("statistics = " + chi.getAs[Vector](2))
+----
