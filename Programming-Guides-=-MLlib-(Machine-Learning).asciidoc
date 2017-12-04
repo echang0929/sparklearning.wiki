@@ -1,0 +1,19 @@
+= Machine Learning Library (MLlib) Guide
+
+At a high level, it provides tools such as:
+
+* *ML Algorithms*: common learning algorithms such as classification, regression, clustering, and collaborative filtering
+* *Featurization*: feature extraction, transformation, dimensionality reduction, and selection
+* *Pipelines*: tools for constructing, evaluating, and tuning ML Pipelines
+* *Persistence*: saving and load algorithms, models, and Pipelines
+* *Utilities*: linear algebra, statistics, data handling, etc.
+
+As of Spark 2.0, the *RDD-based APIs* in the *spark.mllib* package have entered *maintenance mode*. The primary Machine Learning API for Spark is now the *DataFrame-based API* in the *spark.ml* package.
+
+== Basic Statistics
+
+=== Correlation
+
+Calculating the correlation between *two series of data* is a common operation in Statistics. In spark.ml we provide the flexibility to calculate *pairwise correlations* among *many series*. The supported correlation methods are currently *_Pearson’s_* and *_Spearman’s_* correlation.
+
+
